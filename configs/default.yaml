@@ -1,0 +1,79 @@
+# Default configuration for Financial Crisis Early Warning System
+
+# Data configuration
+data:
+  n_samples: 1000
+  n_crises: 50
+  crisis_duration_mean: 12  # months
+  crisis_duration_std: 3
+  seed: 42
+  start_date: "2000-01-01"
+  end_date: "2023-12-31"
+
+# Feature engineering configuration
+features:
+  lookback_windows: [3, 6, 12, 24]
+  lag_periods: [1, 2, 3, 6, 12]
+  scaling_method: "robust"  # robust, standard, minmax
+
+# Model configuration
+models:
+  - type: "logistic"
+    random_state: 42
+    max_iter: 1000
+    C: 1.0
+    
+  - type: "random_forest"
+    random_state: 42
+    n_estimators: 100
+    max_depth: 10
+    min_samples_split: 5
+    
+  - type: "xgboost"
+    random_state: 42
+    n_estimators: 100
+    max_depth: 6
+    learning_rate: 0.1
+    
+  - type: "lightgbm"
+    random_state: 42
+    n_estimators: 100
+    max_depth: 6
+    learning_rate: 0.1
+
+# Training configuration
+training:
+  test_size: 0.2
+  validation_size: 0.1
+  random_state: 42
+  cv_folds: 5
+  scoring: "roc_auc"
+
+# Evaluation configuration
+evaluation:
+  confidence_levels: [0.95, 0.99]
+  lead_time_window: 6
+  threshold: 0.5
+  save_plots: true
+  plot_format: "png"
+  plot_dpi: 300
+
+# Risk management
+risk:
+  var_confidence_levels: [0.95, 0.99]
+  max_position_size: 0.1
+  stop_loss_threshold: 0.05
+  max_drawdown_limit: 0.2
+
+# Logging configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/crisis_warning.log"
+
+# Output configuration
+output:
+  models_dir: "models"
+  results_dir: "results"
+  plots_dir: "assets/plots"
+  reports_dir: "assets/reports"
